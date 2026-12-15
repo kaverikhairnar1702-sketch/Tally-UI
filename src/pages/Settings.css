@@ -1,0 +1,160 @@
+
+.settings-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  color: #1e293b;
+}
+
+.settings-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.settings-page-header h2 {
+  font-size: 25px;
+  margin-bottom: 6px;
+}
+
+.settings-page-header p,
+.settings-card-heading p,
+.settings-footer p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.settings-header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.settings-save-btn,
+.settings-reset-btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 7px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.settings-save-btn {
+  color: white;
+  background: #2563eb;
+}
+
+.settings-reset-btn {
+  color: #334155;
+  background: #e2e8f0;
+}
+
+.settings-card {
+  padding: 22px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 11px;
+}
+
+.settings-card-heading {
+  margin-bottom: 20px;
+}
+
+.settings-card-heading h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.settings-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.settings-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.settings-field label {
+  color: #475569;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.settings-field input,
+.settings-field select,
+.settings-field textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: white;
+  color: #1e293b;
+  font: inherit;
+  font-size: 14px;
+}
+
+.settings-field textarea {
+  resize: vertical;
+}
+
+.settings-field input:focus,
+.settings-field select:focus,
+.settings-field textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.settings-field input[readonly] {
+  background: #f8fafc;
+}
+
+.settings-field.full-width {
+  grid-column: 1 / -1;
+}
+
+.settings-checkbox-field {
+  justify-content: center;
+}
+
+.settings-checkbox-field label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.settings-checkbox-field input {
+  width: auto;
+}
+
+.settings-success-message {
+  padding: 12px 15px;
+  color: #166534;
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.settings-footer {
+  padding: 5px 2px;
+}
+
+@media (max-width: 650px) {
+  .settings-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-field.full-width {
+    grid-column: auto;
+  }
+
+  .settings-page-header {
+    align-items: flex-start;
+  }
+}

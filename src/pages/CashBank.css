@@ -1,0 +1,260 @@
+
+.cashbank-page {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  color: #1e293b;
+}
+
+.cb-page-header,
+.cb-section-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cb-page-header h2 {
+  font-size: 25px;
+  margin-bottom: 6px;
+}
+
+.cb-page-header p,
+.cb-section-header p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.cb-primary-btn,
+.cb-secondary-btn {
+  border: none;
+  border-radius: 7px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.cb-primary-btn {
+  background: #2563eb;
+  color: white;
+}
+
+.cb-primary-btn:hover {
+  background: #1d4ed8;
+}
+
+.cb-secondary-btn {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.cb-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cb-summary-card,
+.cb-section {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 11px;
+  padding: 20px;
+}
+
+.cb-summary-card span {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.cb-summary-card h2 {
+  margin-top: 12px;
+  font-size: 23px;
+  overflow-wrap: anywhere;
+}
+
+.cb-section h3 {
+  font-size: 18px;
+  margin-bottom: 16px;
+}
+
+.cb-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cb-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cb-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.cb-field input,
+.cb-field select,
+.cb-filters input,
+.cb-filters select,
+.cb-transaction-form input,
+.cb-transaction-form select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: white;
+  color: #1e293b;
+  outline: none;
+}
+
+.cb-field input:focus,
+.cb-field select:focus,
+.cb-filters input:focus,
+.cb-filters select:focus,
+.cb-transaction-form input:focus,
+.cb-transaction-form select:focus {
+  border-color: #2563eb;
+}
+
+.cb-form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.cb-filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.cb-filters input {
+  min-width: 190px;
+}
+
+.cb-filters select {
+  min-width: 140px;
+}
+
+.cb-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.cb-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 14px;
+  min-width: 760px;
+}
+
+.cb-table th,
+.cb-table td {
+  padding: 13px 12px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 13px;
+}
+
+.cb-table th {
+  color: #64748b;
+  background: #f8fafc;
+  font-weight: 600;
+}
+
+.cb-type {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.cb-type.cash,
+.cb-type.deposit {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.cb-type.bank {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.cb-type.withdrawal {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.cb-actions {
+  display: flex;
+  gap: 7px;
+}
+
+.cb-actions button {
+  border: none;
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 7px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.cb-actions .cb-delete-btn {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.cb-transaction-form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.cb-history-title {
+  margin-top: 25px;
+}
+
+.cb-empty {
+  padding: 20px;
+  text-align: center;
+  color: #64748b;
+  background: #f8fafc;
+  border-radius: 7px;
+}
+
+@media (max-width: 900px) {
+  .cb-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .cb-transaction-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .cb-summary-grid,
+  .cb-form-grid,
+  .cb-transaction-form {
+    grid-template-columns: 1fr;
+  }
+
+  .cb-page-header {
+    align-items: flex-start;
+  }
+
+  .cb-filters,
+  .cb-filters input,
+  .cb-filters select {
+    width: 100%;
+  }
+}

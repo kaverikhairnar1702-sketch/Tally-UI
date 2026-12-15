@@ -1,0 +1,88 @@
+
+.voucher-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 200;
+}
+
+.voucher-form {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.form-header h2 {
+  font-size: 20px;
+}
+
+.form-header button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 19px;
+}
+
+.voucher-form label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.voucher-form input,
+.voucher-form select,
+.voucher-form textarea {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #dce2eb;
+  border-radius: 7px;
+  outline: none;
+  font: inherit;
+}
+
+.voucher-form input:focus,
+.voucher-form select:focus,
+.voucher-form textarea:focus {
+  border-color: #2563eb;
+}
+
+.voucher-form textarea {
+  min-height: 75px;
+  resize: vertical;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.form-actions button {
+  border: none;
+  border-radius: 7px;
+  padding: 11px 17px;
+  cursor: pointer;
+}
+
+.form-actions button:last-child {
+  background: #2563eb;
+  color: white;
+}

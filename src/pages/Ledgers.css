@@ -1,0 +1,229 @@
+
+.ledgers-page {
+  color: #17243b;
+}
+
+.ledger-page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.ledger-page-header h2 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.ledger-page-header p {
+  color: #8491a5;
+  font-size: 13px;
+}
+
+.ledger-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+.ledger-summary-card {
+  background: white;
+  padding: 20px;
+  border: 1px solid #e9edf3;
+  border-radius: 10px;
+}
+
+.ledger-summary-card span {
+  font-size: 13px;
+  color: #8491a5;
+}
+
+.ledger-summary-card h2 {
+  font-size: 22px;
+  margin: 12px 0 5px;
+  overflow-wrap: anywhere;
+}
+
+.ledger-summary-card p {
+  font-size: 11px;
+  color: #16a34a;
+}
+
+.ledger-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.ledger-toolbar input,
+.ledger-toolbar select {
+  background: white;
+  border: 1px solid #dce2eb;
+  border-radius: 7px;
+  padding: 12px;
+  outline: none;
+}
+
+.ledger-toolbar input {
+  width: 350px;
+}
+
+.ledger-table-wrapper {
+  overflow-x: auto;
+}
+
+.ledger-table-wrapper table {
+  min-width: 850px;
+}
+
+.ledger-table-wrapper th,
+.ledger-table-wrapper td {
+  padding: 15px 10px;
+}
+
+.ledger-empty {
+  text-align: center;
+  padding: 35px !important;
+  color: #8491a5;
+}
+
+.balance-badge {
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.balance-badge.debit {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.balance-badge.credit {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.ledger-action {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 7px;
+}
+
+.ledger-action.edit {
+  color: #2563eb;
+}
+
+.ledger-action.delete {
+  color: #dc2626;
+}
+
+.ledger-action:hover {
+  background: #f1f5f9;
+  border-radius: 5px;
+}
+
+.ledger-form {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.ledger-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  z-index: 200;
+}
+
+.ledger-form-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.ledger-form-header h2 {
+  font-size: 20px;
+}
+
+.ledger-form-header button {
+  border: none;
+  background: transparent;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.ledger-form label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 12px 0 7px;
+}
+
+.ledger-form input,
+.ledger-form select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #dce2eb;
+  border-radius: 7px;
+  outline: none;
+}
+
+.ledger-form input:focus,
+.ledger-form select:focus {
+  border-color: #2563eb;
+}
+
+.ledger-form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+.ledger-form-actions button {
+  padding: 11px 16px;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.ledger-form-actions button:last-child {
+  background: #2563eb;
+  color: white;
+}
+
+@media (max-width: 850px) {
+  .ledger-summary-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 550px) {
+  .ledger-summary-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ledger-page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .ledger-toolbar {
+    flex-direction: column;
+  }
+
+  .ledger-toolbar input {
+    width: 100%;
+  }
+}
