@@ -1,6 +1,15 @@
 
 import { useEffect, useMemo, useState } from "react";
-import { Plus, Package, Boxes, IndianRupee, AlertTriangle } from "lucide-react";
+import {
+  Plus,
+  Package,
+  Boxes,
+  IndianRupee,
+  AlertTriangle,
+  Search,
+  Filter,
+  TrendingUp,
+} from "lucide-react";
 
 import InventoryForm from "../components/inventory/InventoryForm";
 import InventoryTable from "../components/inventory/InventoryTable";
@@ -24,17 +33,22 @@ function Inventory() {
   }, [items]);
 
   const totalQuantity = items.reduce(
-    (total, item) => total + item.quantity,
+    (total, item) => total + Number(item.quantity || 0),
     0
   );
 
   const totalStockValue = items.reduce(
-    (total, item) => total + item.quantity * item.purchasePrice,
+    (total, item) =>
+      total +
+      Number(item.quantity || 0) *
+        Number(item.purchasePrice || 0),
     0
   );
 
   const lowStockCount = items.filter(
-    (item) => item.quantity <= item.reorderLevel
+    (item) =>
+      Number(item.quantity || 0) <=
+      Number(item.reorderLevel || 0)
   ).length;
 
   const groups = useMemo(
@@ -43,9 +57,11 @@ function Inventory() {
   );
 
   const filteredItems = items.filter((item) => {
+    const searchText = search.toLowerCase();
+
     const matchesSearch =
-      item.name.toLowerCase().includes(search.toLowerCase()) ||
-      item.sku.toLowerCase().includes(search.toLowerCase());
+      item.name.toLowerCase().includes(searchText) ||
+      item.sku.toLowerCase().includes(searchText);
 
     const matchesGroup =
       groupFilter === "All" || item.group === groupFilter;
@@ -109,96 +125,173 @@ function Inventory() {
     setEditingItem(null);
   };
 
+  const formatCurrency = (amount) =>
+    new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 2,
+    }).format(amount);
+
   return (
     <div className="inventory-page">
-      <div className="inventory-header">
+
+      {/* Page Heading */}
+      <div className="inventory-heading">
         <div>
-          <h1>Inventory Management</h1>
-          <p>Manage your stock items, quantities and prices.</p>
+          <div className="inventory-breadcrumb">
+            INVENTORY / STOCK MANAGEMENT
+          </div>
+
+          <h1>Inventory</h1>
+          <p>Manage your stock items, quantities and valuation.</p>
         </div>
 
         <button className="inventory-add-btn" onClick={openNewForm}>
-          <Plus size={18} />
+          <Plus size={17} />
           Add Stock Item
         </button>
       </div>
 
+      {/* Summary Cards */}
       <div className="inventory-summary">
+
         <div className="inventory-card">
-          <div className="inventory-card-icon blue">
-            <Package />
+          <div className="inventory-card-top">
+            <span>Total Stock Items</span>
+            <div className="inventory-card-icon blue">
+              <Package size={19} />
+            </div>
           </div>
-          <div>
-            <p>Total Items</p>
-            <h2>{items.length}</h2>
-          </div>
+          <h2>{items.length}</h2>
+          <p>Registered stock items</p>
         </div>
 
         <div className="inventory-card">
-          <div className="inventory-card-icon purple">
-            <Boxes />
+          <div className="inventory-card-top">
+            <span>Total Quantity</span>
+            <div className="inventory-card-icon purple">
+              <Boxes size={19} />
+            </div>
           </div>
-          <div>
-            <p>Total Quantity</p>
-            <h2>{totalQuantity}</h2>
-          </div>
+          <h2>{totalQuantity.toLocaleString("en-IN")}</h2>
+          <p>Units available in inventory</p>
         </div>
 
         <div className="inventory-card">
-          <div className="inventory-card-icon green">
-            <IndianRupee />
+          <div className="inventory-card-top">
+            <span>Stock Valuation</span>
+            <div className="inventory-card-icon green">
+              <IndianRupee size={19} />
+            </div>
           </div>
-          <div>
-            <p>Stock Value</p>
-            <h2>₹{totalStockValue.toFixed(2)}</h2>
-          </div>
+          <h2>{formatCurrency(totalStockValue)}</h2>
+          <p>Based on purchase price</p>
         </div>
 
         <div className="inventory-card">
-          <div className="inventory-card-icon orange">
-            <AlertTriangle />
+          <div className="inventory-card-top">
+            <span>Low Stock Items</span>
+            <div className="inventory-card-icon orange">
+              <AlertTriangle size={19} />
+            </div>
           </div>
-          <div>
-            <p>Low Stock Items</p>
-            <h2>{lowStockCount}</h2>
-          </div>
+          <h2>{lowStockCount}</h2>
+          <p>Items at or below reorder level</p>
         </div>
+
       </div>
 
+      {/* Inventory Register */}
       <div className="inventory-content">
-        <div className="inventory-toolbar">
-          <input
-            type="search"
-            placeholder="Search by item name or SKU..."
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-          />
 
-          <select
-            value={groupFilter}
-            onChange={(e) => setGroupFilter(e.target.value)}
-          >
-            {groups.map((group) => (
-              <option key={group} value={group}>
-                {group === "All" ? "All Groups" : group}
-              </option>
-            ))}
-          </select>
+        <div className="inventory-content-heading">
+          <div>
+            <h2>Stock Register</h2>
+            <p>View and manage all your inventory items.</p>
+          </div>
+
+          <span className="inventory-record-count">
+            {filteredItems.length} Records
+          </span>
         </div>
 
+        {/* Group Tabs */}
+        <div className="inventory-group-tabs">
+          {groups.map((group) => {
+            const count =
+              group === "All"
+                ? items.length
+                : items.filter((item) => item.group === group).length;
+
+            return (
+              <button
+                key={group}
+                className={groupFilter === group ? "active" : ""}
+                onClick={() => setGroupFilter(group)}
+              >
+                {group === "All" ? "All Items" : group}
+                <span>{count}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Toolbar */}
+        <div className="inventory-toolbar">
+          <div className="inventory-search-box">
+            <Search size={17} />
+            <input
+              type="search"
+              placeholder="Search item name or SKU..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+
+          <div className="inventory-filter-label">
+            <Filter size={15} />
+            <span>
+              {groupFilter === "All" ? "All Groups" : groupFilter}
+            </span>
+          </div>
+        </div>
+
+        {/* Table */}
         <InventoryTable
           items={filteredItems}
           onEdit={handleEdit}
           onDelete={handleDelete}
+          formatCurrency={formatCurrency}
         />
+
+        <div className="inventory-footer">
+          <span>
+            Showing {filteredItems.length} of {items.length} stock items
+          </span>
+          <span>
+            <TrendingUp size={14} />
+            Inventory Overview
+          </span>
+        </div>
+
       </div>
 
+      {/* Add / Edit Modal */}
       {showForm && (
         <div className="inventory-modal-overlay">
           <div className="inventory-modal">
+
             <div className="inventory-modal-header">
-              <h2>{editingItem ? "Edit Stock Item" : "Add Stock Item"}</h2>
-              <button type="button" onClick={closeForm} aria-label="Close">
+              <div>
+                <span>INVENTORY MANAGEMENT</span>
+                <h2>{editingItem ? "Edit Stock Item" : "Add Stock Item"}</h2>
+              </div>
+
+              <button
+                type="button"
+                onClick={closeForm}
+                aria-label="Close"
+              >
                 ×
               </button>
             </div>
@@ -208,9 +301,11 @@ function Inventory() {
               onSave={handleSave}
               onCancel={closeForm}
             />
+
           </div>
         </div>
       )}
+
     </div>
   );
 }

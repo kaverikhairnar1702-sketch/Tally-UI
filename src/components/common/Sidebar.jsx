@@ -4,64 +4,121 @@ import {
   LayoutDashboard,
   Receipt,
   BookOpen,
-  Package,
-  BarChart3,
   Users,
+  Package,
   Wallet,
+  BarChart3,
   FileText,
   Settings,
+  Building2,
+  ChevronLeft,
+  ChevronRight
 } from "lucide-react";
-
+import { useState } from "react";
 import "./Sidebar.css";
 
-const menuItems = [
-  { name: "Dashboard", path: "/", icon: LayoutDashboard },
-  { name: "Vouchers", path: "/vouchers", icon: Receipt },
-  { name: "Ledgers", path: "/ledgers", icon: BookOpen },
-  { name: "Inventory", path: "/inventory", icon: Package },
-  { name: "Reports", path: "/reports", icon: BarChart3 },
-  { name: "Parties", path: "/parties", icon: Users },
-  { name: "Cash & Bank", path: "/cash-bank", icon: Wallet },
-  { name: "Statements", path: "/statements", icon: FileText },
-  { name: "Settings", path: "/settings", icon: Settings },
+const menuGroups = [
+  {
+    title: "OVERVIEW",
+    items: [
+      { name: "Dashboard", path: "/", icon: LayoutDashboard }
+    ]
+  },
+  {
+    title: "ACCOUNTING",
+    items: [
+      { name: "Vouchers", path: "/vouchers", icon: Receipt },
+      { name: "Ledgers", path: "/ledgers", icon: BookOpen },
+      { name: "Parties", path: "/parties", icon: Users },
+      { name: "Cash & Bank", path: "/cash-bank", icon: Wallet }
+    ]
+  },
+  {
+    title: "INVENTORY",
+    items: [
+      { name: "Inventory", path: "/inventory", icon: Package }
+    ]
+  },
+  {
+    title: "REPORTS",
+    items: [
+      { name: "Reports", path: "/reports", icon: BarChart3 },
+      { name: "Statements", path: "/statements", icon: FileText }
+    ]
+  },
+  {
+    title: "SYSTEM",
+    items: [
+      { name: "Settings", path: "/settings", icon: Settings }
+    ]
+  }
 ];
 
-function Sidebar() {
+export default function Sidebar() {
+  const [collapsed, setCollapsed] = useState(false);
+
   return (
-    <aside className="sidebar">
+    <aside className={`app-sidebar ${collapsed ? "collapsed" : ""}`}>
       <div className="sidebar-brand">
-        <h2>TALLY UI</h2>
-        <span>Business Management</span>
+        <div className="brand-icon">
+          <Building2 size={23} />
+        </div>
+
+        {!collapsed && (
+          <div className="brand-info">
+            <h2>TALLY UI</h2>
+            <span>Business Accounting</span>
+          </div>
+        )}
       </div>
 
-      <nav className="sidebar-nav">
-        <p className="sidebar-heading">MAIN MENU</p>
+      <div className="sidebar-company">
+        {!collapsed && (
+          <>
+            <span className="company-label">CURRENT COMPANY</span>
+            <strong>My Company</strong>
+            <span className="company-status">● Financial year 2026–27</span>
+          </>
+        )}
+      </div>
 
-        {menuItems.map((item) => {
-          const Icon = item.icon;
+      <nav className="sidebar-navigation">
+        {menuGroups.map((group) => (
+          <div className="sidebar-group" key={group.title}>
+            {!collapsed && (
+              <div className="sidebar-group-title">{group.title}</div>
+            )}
 
-          return (
-            <NavLink
-              key={item.path}
-              to={item.path}
-              end={item.path === "/"}
-              className={({ isActive }) =>
-                isActive ? "sidebar-link active" : "sidebar-link"
-              }
-            >
-              <Icon size={19} />
-              <span>{item.name}</span>
-            </NavLink>
-          );
-        })}
+            {group.items.map((item) => {
+              const Icon = item.icon;
+
+              return (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  end={item.path === "/"}
+                  title={collapsed ? item.name : ""}
+                  className={({ isActive }) =>
+                    `sidebar-link ${isActive ? "active" : ""}`
+                  }
+                >
+                  <Icon size={19} strokeWidth={1.9} />
+                  {!collapsed && <span>{item.name}</span>}
+                </NavLink>
+              );
+            })}
+          </div>
+        ))}
       </nav>
 
-      <div className="sidebar-footer">
-        <p> Tally UI</p>
-        <small>Management System</small>
-      </div>
+      <button
+        className="sidebar-toggle"
+        onClick={() => setCollapsed(!collapsed)}
+        title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+      >
+        {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
+        {!collapsed && <span>Collapse menu</span>}
+      </button>
     </aside>
   );
 }
-
-export default Sidebar;

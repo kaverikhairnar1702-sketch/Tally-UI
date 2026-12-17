@@ -1,75 +1,96 @@
 
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil, Trash2, BookOpen } from "lucide-react";
 
-export default function LedgerTable({
-  ledgers,
-  onEdit,
-  onDelete
-}) {
-  const formatAmount = (amount) =>
-    Number(amount || 0).toLocaleString("en-IN", {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2
-    });
+const formatAmount = (amount) =>
+  Number(amount || 0).toLocaleString("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
 
+export default function LedgerTable({ ledgers, onEdit, onDelete }) {
   return (
-    <div className="dashboard-panel ledger-table-wrapper">
-      <table>
+    <div className="ledger-table-wrapper">
+      <table className="ledger-table">
         <thead>
           <tr>
-            <th>Ledger Name</th>
-            <th>Group</th>
-            <th>Opening Balance</th>
-            <th>Balance Type</th>
-            <th>Phone</th>
-            <th>Actions</th>
+            <th>LEDGER NAME</th>
+            <th>ACCOUNT GROUP</th>
+            <th>OPENING BALANCE</th>
+            <th>BALANCE TYPE</th>
+            <th>PHONE NUMBER</th>
+            <th className="ledger-action-heading">ACTIONS</th>
           </tr>
         </thead>
 
         <tbody>
           {ledgers.length === 0 ? (
             <tr>
-              <td colSpan="6" className="ledger-empty">
-                No ledgers found. Create your first ledger.
+              <td colSpan="6">
+                <div className="ledger-empty-state">
+                  <div className="ledger-empty-icon">
+                    <BookOpen size={26} />
+                  </div>
+                  <h3>No ledgers found</h3>
+                  <p>Try another search or create a new ledger.</p>
+                </div>
               </td>
             </tr>
           ) : (
             ledgers.map((ledger) => (
               <tr key={ledger.id}>
                 <td>
-                  <strong>{ledger.name}</strong>
+                  <div className="ledger-name-cell">
+                    <div className="ledger-avatar">
+                      {(ledger.name || "L").charAt(0).toUpperCase()}
+                    </div>
+                    <span>{ledger.name}</span>
+                  </div>
                 </td>
 
-                <td>{ledger.group}</td>
-
                 <td>
+                  <span className="ledger-group-badge">
+                    {ledger.group || "—"}
+                  </span>
+                </td>
+
+                <td className="ledger-amount">
                   ₹{formatAmount(ledger.openingBalance)}
                 </td>
 
                 <td>
-                  <span className={`balance-badge ${ledger.balanceType.toLowerCase()}`}>
-                    {ledger.balanceType}
+                  <span
+                    className={`ledger-balance-badge ${
+                      (ledger.balanceType || "debit").toLowerCase()
+                    }`}
+                  >
+                    {ledger.balanceType || "Debit"}
                   </span>
                 </td>
 
-                <td>{ledger.phone || "-"}</td>
+                <td className="ledger-phone">
+                  {ledger.phone || "—"}
+                </td>
 
                 <td>
-                  <button
-                    className="ledger-action edit"
-                    onClick={() => onEdit(ledger)}
-                    title="Edit Ledger"
-                  >
-                    <Pencil size={16} />
-                  </button>
+                  <div className="ledger-row-actions">
+                    <button
+                      className="ledger-edit-action"
+                      onClick={() => onEdit(ledger)}
+                      title="Edit ledger"
+                      aria-label="Edit ledger"
+                    >
+                      <Pencil size={16} />
+                    </button>
 
-                  <button
-                    className="ledger-action delete"
-                    onClick={() => onDelete(ledger.id)}
-                    title="Delete Ledger"
-                  >
-                    <Trash2 size={16} />
-                  </button>
+                    <button
+                      className="ledger-delete-action"
+                      onClick={() => onDelete(ledger.id)}
+                      title="Delete ledger"
+                      aria-label="Delete ledger"
+                    >
+                      <Trash2 size={16} />
+                    </button>
+                  </div>
                 </td>
               </tr>
             ))

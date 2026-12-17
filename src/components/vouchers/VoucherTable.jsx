@@ -1,57 +1,97 @@
 
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil, Trash2, FileText } from "lucide-react";
 
-export default function VoucherTable({
-  vouchers,
-  onEdit,
-  onDelete
-}) {
+const formatCurrency = (amount) =>
+  `₹${Number(amount || 0).toLocaleString("en-IN", {
+    maximumFractionDigits: 2
+  })}`;
+
+export default function VoucherTable({ vouchers, onEdit, onDelete }) {
   return (
-    <div className="dashboard-panel voucher-table-wrapper">
-      <table>
+    <div className="voucher-table-wrapper">
+      <table className="voucher-table">
         <thead>
           <tr>
-            <th>Voucher No.</th>
-            <th>Date</th>
-            <th>Type</th>
-            <th>Party</th>
-            <th>Amount</th>
-            <th>Payment Mode</th>
-            <th>Actions</th>
+            <th>VOUCHER NO.</th>
+            <th>DATE</th>
+            <th>VOUCHER TYPE</th>
+            <th>PARTY / LEDGER</th>
+            <th>AMOUNT</th>
+            <th>PAYMENT MODE</th>
+            <th className="voucher-action-heading">ACTIONS</th>
           </tr>
         </thead>
 
         <tbody>
           {vouchers.length === 0 ? (
             <tr>
-              <td colSpan="7" style={{ textAlign: "center", padding: 30 }}>
-                No vouchers found. Create your first voucher.
+              <td colSpan="7">
+                <div className="voucher-empty-state">
+                  <div className="voucher-empty-icon">
+                    <FileText size={26} />
+                  </div>
+                  <h3>No vouchers found</h3>
+                  <p>Try another search or create a new voucher.</p>
+                </div>
               </td>
             </tr>
           ) : (
             vouchers.map((voucher) => (
               <tr key={voucher.id}>
-                <td>{voucher.voucherNo}</td>
-                <td>{voucher.date}</td>
-                <td>{voucher.type}</td>
-                <td>{voucher.party}</td>
-                <td>₹{Number(voucher.amount).toLocaleString("en-IN")}</td>
-                <td>{voucher.paymentMode}</td>
+                <td>
+                  <span className="voucher-number">
+                    {voucher.voucherNo || `VCH-${voucher.id}`}
+                  </span>
+                </td>
+
+                <td className="voucher-date">{voucher.date || "—"}</td>
 
                 <td>
-                  <button
-                    onClick={() => onEdit(voucher)}
-                    title="Edit"
+                  <span
+                    className={`voucher-type-badge ${(voucher.type || "other")
+                      .toLowerCase()
+                      .replace(/\s+/g, "-")}`}
                   >
-                    <Pencil size={16} />
-                  </button>
+                    {voucher.type || "Other"}
+                  </span>
+                </td>
 
-                  <button
-                    onClick={() => onDelete(voucher.id)}
-                    title="Delete"
-                  >
-                    <Trash2 size={16} />
-                  </button>
+                <td>
+                  <span className="voucher-party">
+                    {voucher.party || "—"}
+                  </span>
+                </td>
+
+                <td className="voucher-amount">
+                  {formatCurrency(voucher.amount)}
+                </td>
+
+                <td>
+                  <span className="voucher-payment-mode">
+                    {voucher.paymentMode || "—"}
+                  </span>
+                </td>
+
+                <td>
+                  <div className="voucher-row-actions">
+                    <button
+                      className="voucher-edit-action"
+                      onClick={() => onEdit(voucher)}
+                      title="Edit voucher"
+                      aria-label="Edit voucher"
+                    >
+                      <Pencil size={16} />
+                    </button>
+
+                    <button
+                      className="voucher-delete-action"
+                      onClick={() => onDelete(voucher.id)}
+                      title="Delete voucher"
+                      aria-label="Delete voucher"
+                    >
+                      <Trash2 size={16} />
+                    </button>
+                  </div>
                 </td>
               </tr>
             ))

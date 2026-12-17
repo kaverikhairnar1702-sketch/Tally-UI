@@ -1,5 +1,14 @@
 
 import { useMemo, useState } from "react";
+import {
+  Plus,
+  Search,
+  ReceiptText,
+  IndianRupee,
+  TrendingUp,
+  SlidersHorizontal
+} from "lucide-react";
+
 import VoucherForm from "../components/vouchers/VoucherForm";
 import VoucherTable from "../components/vouchers/VoucherTable";
 
@@ -12,6 +21,21 @@ import {
 
 import "./Vouchers.css";
 
+const voucherTypes = [
+  "All",
+  "Sales",
+  "Purchase",
+  "Receipt",
+  "Payment",
+  "Contra",
+  "Journal"
+];
+
+const formatCurrency = (amount) =>
+  `₹${Number(amount || 0).toLocaleString("en-IN", {
+    maximumFractionDigits: 2
+  })}`;
+
 export default function Vouchers() {
   const [vouchers, setVouchers] = useState(getVouchers);
   const [showForm, setShowForm] = useState(false);
@@ -21,13 +45,12 @@ export default function Vouchers() {
 
   const filteredVouchers = useMemo(() => {
     return vouchers.filter((voucher) => {
-      const matchesSearch =
-        `${voucher.voucherNo} ${voucher.party} ${voucher.type}`
-          .toLowerCase()
-          .includes(search.toLowerCase());
+      const searchText =
+        `${voucher.voucherNo || ""} ${voucher.party || ""} ${voucher.type || ""}`
+          .toLowerCase();
 
-      const matchesFilter =
-        filter === "All" || voucher.type === filter;
+      const matchesSearch = searchText.includes(search.toLowerCase());
+      const matchesFilter = filter === "All" || voucher.type === filter;
 
       return matchesSearch && matchesFilter;
     });
@@ -40,7 +63,7 @@ export default function Vouchers() {
       updated = updateVoucher(editingVoucher.id, data);
     } else {
       const nextNumber =
-        Math.max(0, ...vouchers.map(v => Number(v.id) || 0)) + 1;
+        Math.max(0, ...vouchers.map((v) => Number(v.id) || 0)) + 1;
 
       updated = addVoucher({
         ...data,
@@ -67,64 +90,118 @@ export default function Vouchers() {
     0
   );
 
+  const salesAmount = vouchers
+    .filter((voucher) => voucher.type === "Sales")
+    .reduce((total, voucher) => total + Number(voucher.amount || 0), 0);
+
   return (
     <div className="vouchers-page">
-
-      <div className="voucher-page-header">
+      <div className="voucher-heading">
         <div>
-          <h2>Voucher Management</h2>
-          <p>Create and manage your financial transactions.</p>
+          <div className="voucher-breadcrumb">ACCOUNTS / TRANSACTIONS</div>
+          <h1>Vouchers</h1>
+          <p>Manage, track and organise your business transactions.</p>
         </div>
 
         <button
-          className="primary-button"
+          className="voucher-create-btn"
           onClick={() => {
             setEditingVoucher(null);
             setShowForm(true);
           }}
         >
-          + Create Voucher
+          <Plus size={18} />
+          Create Voucher
         </button>
       </div>
 
       <div className="voucher-summary">
-        <div>
-          <span>Total Vouchers</span>
+        <div className="voucher-stat-card">
+          <div className="voucher-stat-top">
+            <span>Total Vouchers</span>
+            <div className="voucher-stat-icon blue">
+              <ReceiptText size={19} />
+            </div>
+          </div>
           <h2>{vouchers.length}</h2>
+          <p>All recorded transactions</p>
         </div>
 
-        <div>
-          <span>Total Transaction Amount</span>
-          <h2>₹{totalAmount.toLocaleString("en-IN")}</h2>
+        <div className="voucher-stat-card">
+          <div className="voucher-stat-top">
+            <span>Total Transaction Value</span>
+            <div className="voucher-stat-icon purple">
+              <IndianRupee size={19} />
+            </div>
+          </div>
+          <h2>{formatCurrency(totalAmount)}</h2>
+          <p>Combined voucher amount</p>
+        </div>
+
+        <div className="voucher-stat-card">
+          <div className="voucher-stat-top">
+            <span>Total Sales</span>
+            <div className="voucher-stat-icon green">
+              <TrendingUp size={19} />
+            </div>
+          </div>
+          <h2>{formatCurrency(salesAmount)}</h2>
+          <p>Value of sales vouchers</p>
         </div>
       </div>
 
-      <div className="voucher-toolbar">
-        <input
-          type="search"
-          placeholder="Search voucher, party or type..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
+      <section className="voucher-content-panel">
+        <div className="voucher-content-heading">
+          <div>
+            <h2>Transaction Register</h2>
+            <p>View and manage all your vouchers in one place.</p>
+          </div>
+          <span className="voucher-record-count">
+            {filteredVouchers.length} Records
+          </span>
+        </div>
 
-        <select
-          value={filter}
-          onChange={(e) => setFilter(e.target.value)}
-        >
-          {["All", "Sales", "Purchase", "Receipt", "Payment", "Contra", "Journal"].map(type => (
-            <option key={type}>{type}</option>
+        <div className="voucher-type-tabs">
+          {voucherTypes.map((type) => (
+            <button
+              key={type}
+              className={filter === type ? "active" : ""}
+              onClick={() => setFilter(type)}
+            >
+              {type}
+              {type === "All" && (
+                <span>{vouchers.length}</span>
+              )}
+            </button>
           ))}
-        </select>
-      </div>
+        </div>
 
-      <VoucherTable
-        vouchers={filteredVouchers}
-        onEdit={(voucher) => {
-          setEditingVoucher(voucher);
-          setShowForm(true);
-        }}
-        onDelete={handleDelete}
-      />
+        <div className="voucher-toolbar">
+          <div className="voucher-search-box">
+            <Search size={18} />
+            <input
+              type="search"
+              placeholder="Search by voucher number, party or type..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+
+          <div className="voucher-filter-label">
+            <SlidersHorizontal size={16} />
+            <span>{filter === "All" ? "All transactions" : filter}</span>
+          </div>
+        </div>
+
+        <VoucherTable
+          vouchers={filteredVouchers}
+          onEdit={(voucher) => {
+            setEditingVoucher(voucher);
+            setShowForm(true);
+          }}
+          onDelete={handleDelete}
+        />
+      </section>
 
       {showForm && (
         <VoucherForm
@@ -136,7 +213,6 @@ export default function Vouchers() {
           }}
         />
       )}
-
     </div>
   );
 }

@@ -1,12 +1,20 @@
 
-import { Pencil, Trash2 } from "lucide-react";
+import { Pencil, Trash2, Package } from "lucide-react";
 
-function InventoryTable({ items, onEdit, onDelete }) {
+function InventoryTable({
+  items,
+  onEdit,
+  onDelete,
+  formatCurrency,
+}) {
   if (items.length === 0) {
     return (
       <div className="inventory-empty">
+        <div className="inventory-empty-icon">
+          <Package size={25} />
+        </div>
         <h3>No inventory items found</h3>
-        <p>Add your first stock item to get started.</p>
+        <p>Try changing your search or stock group filter.</p>
       </div>
     );
   }
@@ -16,56 +24,93 @@ function InventoryTable({ items, onEdit, onDelete }) {
       <table className="inventory-table">
         <thead>
           <tr>
-            <th>Item Name</th>
-            <th>SKU</th>
-            <th>Group</th>
-            <th>Quantity</th>
-            <th>Purchase Price</th>
-            <th>Selling Price</th>
-            <th>Stock Value</th>
-            <th>Status</th>
-            <th>Actions</th>
+            <th>STOCK ITEM</th>
+            <th>SKU / CODE</th>
+            <th>STOCK GROUP</th>
+            <th>QUANTITY</th>
+            <th>PURCHASE PRICE</th>
+            <th>SELLING PRICE</th>
+            <th>STOCK VALUE</th>
+            <th>STATUS</th>
+            <th>ACTIONS</th>
           </tr>
         </thead>
 
         <tbody>
           {items.map((item) => {
-            const isLowStock = item.quantity <= item.reorderLevel;
+            const quantity = Number(item.quantity || 0);
+            const reorderLevel = Number(item.reorderLevel || 0);
+            const purchasePrice = Number(item.purchasePrice || 0);
+            const sellingPrice = Number(item.sellingPrice || 0);
+
+            const isLowStock = quantity <= reorderLevel;
 
             return (
               <tr key={item.id}>
-                <td>{item.name}</td>
-                <td>{item.sku}</td>
-                <td>{item.group}</td>
-                <td>{item.quantity} {item.unit}</td>
-                <td>₹{item.purchasePrice.toFixed(2)}</td>
-                <td>₹{item.sellingPrice.toFixed(2)}</td>
                 <td>
-                  ₹{(item.quantity * item.purchasePrice).toFixed(2)}
+                  <div className="inventory-item-name">
+                    <div className="inventory-item-avatar">
+                      {item.name.charAt(0).toUpperCase()}
+                    </div>
+                    <span>{item.name}</span>
+                  </div>
                 </td>
+
                 <td>
-                  <span className={isLowStock ? "stock-low" : "stock-available"}>
+                  <span className="inventory-sku">{item.sku}</span>
+                </td>
+
+                <td>
+                  <span className="inventory-group-badge">
+                    {item.group}
+                  </span>
+                </td>
+
+                <td>
+                  <span className="inventory-quantity">
+                    {quantity.toLocaleString("en-IN")} {item.unit}
+                  </span>
+                </td>
+
+                <td>{formatCurrency(purchasePrice)}</td>
+
+                <td>{formatCurrency(sellingPrice)}</td>
+
+                <td className="inventory-stock-value">
+                  {formatCurrency(quantity * purchasePrice)}
+                </td>
+
+                <td>
+                  <span
+                    className={
+                      isLowStock
+                        ? "inventory-status low"
+                        : "inventory-status available"
+                    }
+                  >
+                    <span className="inventory-status-dot"></span>
                     {isLowStock ? "Low Stock" : "In Stock"}
                   </span>
                 </td>
+
                 <td>
                   <div className="inventory-actions">
                     <button
                       type="button"
-                      className="icon-btn edit-btn"
+                      className="inventory-edit-btn"
                       onClick={() => onEdit(item)}
                       title="Edit item"
                     >
-                      <Pencil size={16} />
+                      <Pencil size={15} />
                     </button>
 
                     <button
                       type="button"
-                      className="icon-btn delete-btn"
+                      className="inventory-delete-btn"
                       onClick={() => onDelete(item.id)}
                       title="Delete item"
                     >
-                      <Trash2 size={16} />
+                      <Trash2 size={15} />
                     </button>
                   </div>
                 </td>

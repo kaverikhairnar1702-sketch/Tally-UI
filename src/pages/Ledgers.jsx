@@ -1,5 +1,14 @@
 
 import { useMemo, useState } from "react";
+import {
+  Plus,
+  Search,
+  BookOpen,
+  Wallet,
+  TrendingUp,
+  TrendingDown,
+  SlidersHorizontal
+} from "lucide-react";
 
 import LedgerForm from "../components/ledgers/LedgerForm";
 import LedgerTable from "../components/ledgers/LedgerTable";
@@ -13,6 +22,13 @@ import {
 
 import "./Ledgers.css";
 
+const currency = (amount) =>
+  Number(amount || 0).toLocaleString("en-IN", {
+    style: "currency",
+    currency: "INR",
+    maximumFractionDigits: 2
+  });
+
 export default function Ledgers() {
   const [ledgers, setLedgers] = useState(getLedgers);
   const [showForm, setShowForm] = useState(false);
@@ -20,10 +36,15 @@ export default function Ledgers() {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("All");
 
+  const groups = useMemo(
+    () => [...new Set(ledgers.map((ledger) => ledger.group).filter(Boolean))],
+    [ledgers]
+  );
+
   const filteredLedgers = useMemo(() => {
     return ledgers.filter((ledger) => {
       const matchesSearch =
-        `${ledger.name} ${ledger.group}`
+        `${ledger.name || ""} ${ledger.group || ""}`
           .toLowerCase()
           .includes(search.toLowerCase());
 
@@ -75,8 +96,6 @@ export default function Ledgers() {
     setLedgers(deleteLedger(id));
   };
 
-  const totalLedgers = ledgers.length;
-
   const totalDebit = ledgers
     .filter((ledger) => ledger.balanceType === "Debit")
     .reduce(
@@ -91,84 +110,120 @@ export default function Ledgers() {
       0
     );
 
-  const currency = (amount) =>
-    Number(amount).toLocaleString("en-IN", {
-      style: "currency",
-      currency: "INR",
-      maximumFractionDigits: 2
-    });
-
   return (
     <div className="ledgers-page">
-
-      <div className="ledger-page-header">
+      <div className="ledger-heading">
         <div>
-          <h2>Ledger Management</h2>
-          <p>Create and manage your business accounts.</p>
+          <div className="ledger-breadcrumb">ACCOUNTS / MASTERS</div>
+          <h1>Ledgers</h1>
+          <p>Manage your business accounts, groups and opening balances.</p>
         </div>
 
         <button
-          className="primary-button"
+          className="ledger-create-btn"
           onClick={() => {
             setEditingLedger(null);
             setShowForm(true);
           }}
         >
-          + Create Ledger
+          <Plus size={18} />
+          Create Ledger
         </button>
       </div>
 
       <div className="ledger-summary-grid">
-        <div className="ledger-summary-card">
-          <span>Total Ledgers</span>
-          <h2>{totalLedgers}</h2>
-          <p>Registered accounts</p>
+        <div className="ledger-stat-card">
+          <div className="ledger-stat-top">
+            <span>Total Ledgers</span>
+            <div className="ledger-stat-icon blue">
+              <BookOpen size={19} />
+            </div>
+          </div>
+          <h2>{ledgers.length}</h2>
+          <p>Registered business accounts</p>
         </div>
 
-        <div className="ledger-summary-card">
-          <span>Total Debit Balances</span>
+        <div className="ledger-stat-card">
+          <div className="ledger-stat-top">
+            <span>Total Debit Balances</span>
+            <div className="ledger-stat-icon green">
+              <TrendingUp size={19} />
+            </div>
+          </div>
           <h2>{currency(totalDebit)}</h2>
           <p>Opening debit balances</p>
         </div>
 
-        <div className="ledger-summary-card">
-          <span>Total Credit Balances</span>
+        <div className="ledger-stat-card">
+          <div className="ledger-stat-top">
+            <span>Total Credit Balances</span>
+            <div className="ledger-stat-icon purple">
+              <TrendingDown size={19} />
+            </div>
+          </div>
           <h2>{currency(totalCredit)}</h2>
           <p>Opening credit balances</p>
         </div>
       </div>
 
-      <div className="ledger-toolbar">
-        <input
-          type="search"
-          placeholder="Search ledger name or group..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
+      <section className="ledger-content-panel">
+        <div className="ledger-content-heading">
+          <div>
+            <h2>Ledger Register</h2>
+            <p>View and manage all your account ledgers.</p>
+          </div>
+
+          <span className="ledger-record-count">
+            {filteredLedgers.length} Records
+          </span>
+        </div>
+
+        <div className="ledger-group-tabs">
+          <button
+            className={filter === "All" ? "active" : ""}
+            onClick={() => setFilter("All")}
+          >
+            All Groups
+            <span>{ledgers.length}</span>
+          </button>
+
+          {groups.map((group) => (
+            <button
+              key={group}
+              className={filter === group ? "active" : ""}
+              onClick={() => setFilter(group)}
+            >
+              {group}
+            </button>
+          ))}
+        </div>
+
+        <div className="ledger-toolbar">
+          <div className="ledger-search-box">
+            <Search size={18} />
+            <input
+              type="search"
+              placeholder="Search ledger name or group..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+
+          <div className="ledger-filter-label">
+            <SlidersHorizontal size={16} />
+            <span>{filter === "All" ? "All groups" : filter}</span>
+          </div>
+        </div>
+
+        <LedgerTable
+          ledgers={filteredLedgers}
+          onEdit={(ledger) => {
+            setEditingLedger(ledger);
+            setShowForm(true);
+          }}
+          onDelete={handleDelete}
         />
-
-        <select
-          value={filter}
-          onChange={(e) => setFilter(e.target.value)}
-        >
-          <option value="All">All Groups</option>
-          {[...new Set(ledgers.map((ledger) => ledger.group))].map(
-            (group) => (
-              <option key={group} value={group}>
-                {group}
-              </option>
-            )
-          )}
-        </select>
-      </div>
-
-      <LedgerTable
-        ledgers={filteredLedgers}
-        onEdit={(ledger) => {
-          setEditingLedger(ledger);
-          setShowForm(true);
-        }}
-        onDelete={handleDelete}
-      />
+      </section>
 
       {showForm && (
         <LedgerForm
@@ -180,7 +235,6 @@ export default function Ledgers() {
           }}
         />
       )}
-
     </div>
   );
 }

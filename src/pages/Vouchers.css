@@ -1,102 +1,496 @@
 
 .vouchers-page {
-  color: #17243b;
+  width: 100%;
+  color: #1d2939;
+  padding-bottom: 28px;
 }
 
-.voucher-page-header {
+/* Page heading */
+
+.voucher-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 25px;
+  gap: 20px;
+  margin-bottom: 26px;
 }
 
-.voucher-page-header h2 {
+.voucher-breadcrumb {
+  color: #8492a6;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  margin-bottom: 8px;
+}
+
+.voucher-heading h1 {
+  font-size: 27px;
+  font-weight: 750;
   margin: 0;
+  color: #172b49;
+  letter-spacing: -0.7px;
 }
 
-.voucher-page-header p {
-  font-size: 13px;
+.voucher-heading p {
   color: #8491a5;
+  font-size: 13px;
+  margin: 7px 0 0;
 }
+
+.voucher-create-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  background: #1d4f83;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(29, 79, 131, 0.16);
+  transition: 0.2s ease;
+}
+
+.voucher-create-btn:hover {
+  background: #143b66;
+  transform: translateY(-1px);
+}
+
+/* Summary cards */
 
 .voucher-summary {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
-  margin-bottom: 20px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  margin-bottom: 24px;
 }
 
-.voucher-summary > div {
-  background: white;
-  border: 1px solid #e9edf3;
-  border-radius: 10px;
-  padding: 20px;
+.voucher-stat-card {
+  background: #fff;
+  border: 1px solid #e8edf4;
+  border-radius: 11px;
+  padding: 19px 21px;
+  min-width: 0;
+  box-shadow: 0 2px 8px rgba(20, 42, 72, 0.025);
 }
 
-.voucher-summary span {
-  color: #8491a5;
-  font-size: 13px;
-}
-
-.voucher-summary h2 {
-  margin-bottom: 0;
-}
-
-.voucher-toolbar {
+.voucher-stat-top {
   display: flex;
-  gap: 12px;
-  margin-bottom: 20px;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
 }
 
-.voucher-toolbar input,
-.voucher-toolbar select {
-  background: white;
-  border: 1px solid #dce2eb;
-  border-radius: 7px;
-  padding: 12px;
-  outline: none;
+.voucher-stat-top > span {
+  font-size: 12px;
+  font-weight: 600;
+  color: #75849a;
 }
 
-.voucher-toolbar input {
-  width: 350px;
+.voucher-stat-icon {
+  width: 38px;
+  height: 38px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 9px;
+  flex-shrink: 0;
 }
 
-.voucher-table-wrapper {
+.voucher-stat-icon.blue {
+  background: #edf4ff;
+  color: #3478c9;
+}
+
+.voucher-stat-icon.purple {
+  background: #f3efff;
+  color: #8062c8;
+}
+
+.voucher-stat-icon.green {
+  background: #eaf8f1;
+  color: #26976a;
+}
+
+.voucher-stat-card h2 {
+  font-size: 24px;
+  font-weight: 750;
+  color: #172b49;
+  margin: 14px 0 5px;
+  overflow-wrap: anywhere;
+}
+
+.voucher-stat-card p {
+  color: #99a4b3;
+  font-size: 11px;
+  margin: 0;
+}
+
+/* Main transaction panel */
+
+.voucher-content-panel {
+  background: #fff;
+  border: 1px solid #e7ecf3;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 3px 12px rgba(20, 42, 72, 0.025);
+}
+
+.voucher-content-heading {
+  padding: 21px 22px 17px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.voucher-content-heading h2 {
+  color: #1b304e;
+  font-size: 16px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.voucher-content-heading p {
+  color: #929eae;
+  font-size: 12px;
+  margin: 6px 0 0;
+}
+
+.voucher-record-count {
+  background: #f0f5fb;
+  color: #41658d;
+  padding: 7px 11px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Voucher type tabs */
+
+.voucher-type-tabs {
+  display: flex;
+  gap: 5px;
+  padding: 0 20px;
+  border-bottom: 1px solid #edf0f5;
   overflow-x: auto;
 }
 
-.voucher-table-wrapper table {
-  min-width: 850px;
-}
-
-.voucher-table-wrapper button {
-  border: none;
+.voucher-type-tabs button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   background: transparent;
-  padding: 7px;
+  color: #7b8798;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 12px 11px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
   cursor: pointer;
-  color: #475569;
+  transition: 0.2s ease;
 }
 
-.voucher-table-wrapper button:hover {
-  color: #2563eb;
+.voucher-type-tabs button:hover {
+  color: #1d4f83;
+}
+
+.voucher-type-tabs button.active {
+  color: #1d4f83;
+  border-bottom-color: #1d4f83;
+}
+
+.voucher-type-tabs button span {
+  background: #edf3fa;
+  color: #41658d;
+  border-radius: 12px;
+  padding: 2px 7px;
+  font-size: 10px;
+}
+
+/* Search toolbar */
+
+.voucher-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 17px 21px;
+}
+
+.voucher-search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(430px, 100%);
+  background: #f8fafc;
+  border: 1px solid #e5eaf1;
+  border-radius: 8px;
+  padding: 0 12px;
+  color: #8795a8;
+}
+
+.voucher-search-box:focus-within {
+  border-color: #80a9d4;
+  box-shadow: 0 0 0 3px rgba(52, 120, 201, 0.08);
+}
+
+.voucher-search-box input {
+  width: 100%;
+  height: 40px;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #26364d;
+  font-size: 12px;
+}
+
+.voucher-search-box input::placeholder {
+  color: #a1acba;
+}
+
+.voucher-filter-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #748398;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Table */
+
+.voucher-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  border-top: 1px solid #edf0f5;
+}
+
+.voucher-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.voucher-table thead {
+  background: #f8fafc;
+}
+
+.voucher-table th {
+  color: #8793a4;
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: 0.55px;
+  padding: 14px 16px;
+  white-space: nowrap;
+  border-bottom: 1px solid #edf0f5;
+}
+
+.voucher-table td {
+  padding: 15px 16px;
+  border-bottom: 1px solid #f0f2f6;
+  font-size: 12px;
+  color: #59677a;
+  white-space: nowrap;
+}
+
+.voucher-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.voucher-table tbody tr:hover {
+  background: #fbfcfe;
+}
+
+.voucher-number {
+  color: #28649f;
+  font-weight: 700;
+}
+
+.voucher-date {
+  color: #7c899b !important;
+}
+
+.voucher-party {
+  color: #33445b;
+  font-weight: 600;
+}
+
+.voucher-amount {
+  color: #1c304b !important;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.voucher-payment-mode {
+  display: inline-block;
+  background: #f3f6fa;
+  color: #68788d;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 650;
+}
+
+/* Type badges */
+
+.voucher-type-badge {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.voucher-type-badge.sales {
+  color: #16845d;
+  background: #eaf7f0;
+}
+
+.voucher-type-badge.purchase {
+  color: #a56b19;
+  background: #fff5e5;
+}
+
+.voucher-type-badge.receipt {
+  color: #2872b8;
+  background: #eaf3fc;
+}
+
+.voucher-type-badge.payment {
+  color: #c05252;
+  background: #fff0f0;
+}
+
+.voucher-type-badge.contra {
+  color: #7655b5;
+  background: #f2edfc;
+}
+
+.voucher-type-badge.journal {
+  color: #59718a;
+  background: #edf2f6;
+}
+
+/* Row actions */
+
+.voucher-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.voucher-row-actions button {
+  width: 31px;
+  height: 31px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.voucher-edit-action {
+  color: #3478bd;
+  background: #edf5fd;
+  border: 1px solid #e1edf9;
+}
+
+.voucher-edit-action:hover {
+  background: #dcecff;
+}
+
+.voucher-delete-action {
+  color: #d45c5c;
+  background: #fff1f1;
+  border: 1px solid #f8e3e3;
+}
+
+.voucher-delete-action:hover {
+  background: #ffe0e0;
+}
+
+/* Empty state */
+
+.voucher-empty-state {
+  text-align: center;
+  padding: 42px 15px;
+  white-space: normal;
+}
+
+.voucher-empty-icon {
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 13px;
+  background: #f0f5fb;
+  color: #6b8db3;
+  border-radius: 13px;
+}
+
+.voucher-empty-state h3 {
+  font-size: 14px;
+  color: #33445b;
+  margin: 0 0 6px;
+}
+
+.voucher-empty-state p {
+  font-size: 12px;
+  color: #929eae;
+  margin: 0;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .voucher-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .voucher-stat-card:last-child {
+    grid-column: span 2;
+  }
 }
 
 @media (max-width: 600px) {
-  .voucher-page-header {
+  .voucher-heading {
     align-items: flex-start;
     flex-direction: column;
-    gap: 12px;
+  }
+
+  .voucher-create-btn {
+    width: 100%;
   }
 
   .voucher-summary {
     grid-template-columns: 1fr;
   }
 
-  .voucher-toolbar {
+  .voucher-stat-card:last-child {
+    grid-column: auto;
+  }
+
+  .voucher-content-heading {
+    align-items: flex-start;
     flex-direction: column;
   }
 
-  .voucher-toolbar input {
+  .voucher-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .voucher-search-box {
     width: 100%;
+    box-sizing: border-box;
   }
 }
