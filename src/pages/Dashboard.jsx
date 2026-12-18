@@ -1,22 +1,18 @@
 
-import React, { useState } from "react";
+import { useState } from "react";
 import {
   TrendingUp,
-  TrendingDown,
-  Wallet,
   ShoppingCart,
-  Receipt,
+  Wallet,
   CreditCard,
-  ArrowUpRight,
-  ArrowDownRight,
-  Plus,
   CalendarDays,
-  IndianRupee,
   FileText,
-  Package,
-  Users,
-  Landmark,
   MoreHorizontal,
+  TrendingDown,
+  ArrowDownRight,
+  ArrowUpRight,
+  Landmark,
+  Plus,
 } from "lucide-react";
 
 import "./Dashboard.css";
@@ -57,11 +53,46 @@ const stats = [
 ];
 
 const transactions = [
-  { id: "SAL-001", party: "Rahul Traders", type: "Sales", date: "17 Dec 2026", amount: 18500, status: "Paid" },
-  { id: "PUR-002", party: "Shree Suppliers", type: "Purchase", date: "16 Dec 2026", amount: 12500, status: "Pending" },
-  { id: "REC-003", party: "Amit Enterprises", type: "Receipt", date: "15 Dec 2026", amount: 8500, status: "Paid" },
-  { id: "PAY-004", party: "Global Distributors", type: "Payment", date: "14 Dec 2026", amount: 6200, status: "Paid" },
-  { id: "SAL-005", party: "Patil Agencies", type: "Sales", date: "13 Dec 2026", amount: 22000, status: "Pending" },
+  {
+    id: "SAL-001",
+    party: "Rahul Traders",
+    type: "Sales",
+    date: "17 Dec 2026",
+    amount: 18500,
+    status: "Paid",
+  },
+  {
+    id: "PUR-002",
+    party: "Shree Suppliers",
+    type: "Purchase",
+    date: "16 Dec 2026",
+    amount: 12500,
+    status: "Pending",
+  },
+  {
+    id: "REC-003",
+    party: "Amit Enterprises",
+    type: "Receipt",
+    date: "15 Dec 2026",
+    amount: 8500,
+    status: "Paid",
+  },
+  {
+    id: "PAY-004",
+    party: "Global Distributors",
+    type: "Payment",
+    date: "14 Dec 2026",
+    amount: 6200,
+    status: "Paid",
+  },
+  {
+    id: "SAL-005",
+    party: "Patil Agencies",
+    type: "Sales",
+    date: "13 Dec 2026",
+    amount: 22000,
+    status: "Pending",
+  },
 ];
 
 const monthlyData = [
@@ -96,11 +127,16 @@ function Dashboard() {
         </div>
 
         <div className="dashboard-heading-actions">
-          <button className="dashboard-date-btn">
+          <button className="dashboard-date-btn" type="button">
             <CalendarDays size={17} />
             {period}
           </button>
-          <button className="dashboard-export-btn" onClick={() => window.print()}>
+
+          <button
+            className="dashboard-export-btn"
+            type="button"
+            onClick={() => window.print()}
+          >
             <FileText size={17} />
             Print
           </button>
@@ -134,6 +170,7 @@ function Dashboard() {
                   )}
                   {item.change}
                 </span>
+
                 <span className="stat-period">vs last period</span>
               </div>
             </div>
@@ -144,6 +181,7 @@ function Dashboard() {
       {/* Chart and Cash Bank */}
       <div className="dashboard-middle">
 
+        {/* Financial Performance */}
         <div className="dashboard-panel performance-panel">
           <div className="panel-heading">
             <div>
@@ -163,8 +201,13 @@ function Dashboard() {
           </div>
 
           <div className="chart-legend">
-            <span><i className="legend-income"></i> Income</span>
-            <span><i className="legend-expense"></i> Expenses</span>
+            <span>
+              <i className="legend-income"></i> Income
+            </span>
+
+            <span>
+              <i className="legend-expense"></i> Expenses
+            </span>
           </div>
 
           <div className="dashboard-chart">
@@ -183,15 +226,21 @@ function Dashboard() {
                   <div className="bars">
                     <div
                       className="bar income-bar"
-                      style={{ height: `${(item.income / maxValue) * 100}%` }}
+                      style={{
+                        height: `${(item.income / maxValue) * 100}%`,
+                      }}
                       title={`Income: ₹${item.income}k`}
                     ></div>
+
                     <div
                       className="bar expense-bar"
-                      style={{ height: `${(item.expense / maxValue) * 100}%` }}
+                      style={{
+                        height: `${(item.expense / maxValue) * 100}%`,
+                      }}
                       title={`Expenses: ₹${item.expense}k`}
                     ></div>
                   </div>
+
                   <span>{item.month}</span>
                 </div>
               ))}
@@ -199,12 +248,14 @@ function Dashboard() {
           </div>
         </div>
 
+        {/* Cash and Bank */}
         <div className="dashboard-panel cash-panel">
           <div className="panel-heading">
             <div>
               <h3>Cash & Bank</h3>
               <p>Available balance</p>
             </div>
+
             <Landmark size={21} />
           </div>
 
@@ -217,10 +268,12 @@ function Dashboard() {
             <div className="cash-account-icon blue">
               <Wallet size={19} />
             </div>
+
             <div>
               <strong>Cash in Hand</strong>
               <span>Cash Account</span>
             </div>
+
             <b>₹45,600</b>
           </div>
 
@@ -228,14 +281,16 @@ function Dashboard() {
             <div className="cash-account-icon purple">
               <Landmark size={19} />
             </div>
+
             <div>
               <strong>Bank Account</strong>
               <span>Current Account</span>
             </div>
+
             <b>₹1,40,000</b>
           </div>
 
-          <button className="cash-details-btn">
+          <button className="cash-details-btn" type="button">
             View Account Details <ArrowUpRight size={15} />
           </button>
         </div>
@@ -255,11 +310,17 @@ function Dashboard() {
             const Icon = action.icon;
 
             return (
-              <button className="quick-action-btn" key={index}>
+              <button
+                className="quick-action-btn"
+                key={index}
+                type="button"
+              >
                 <span className={`quick-action-icon ${action.color}`}>
                   <Icon size={21} />
                 </span>
+
                 <span>{action.title}</span>
+
                 <Plus size={16} className="quick-plus" />
               </button>
             );
@@ -275,7 +336,7 @@ function Dashboard() {
             <p>Latest accounting activities</p>
           </div>
 
-          <button className="view-all-btn">
+          <button className="view-all-btn" type="button">
             View All <ArrowUpRight size={15} />
           </button>
         </div>
@@ -298,17 +359,25 @@ function Dashboard() {
                 <tr key={transaction.id}>
                   <td className="voucher-id">{transaction.id}</td>
                   <td>{transaction.party}</td>
+
                   <td>
-                    <span className={`voucher-type ${transaction.type.toLowerCase()}`}>
+                    <span
+                      className={`voucher-type ${transaction.type.toLowerCase()}`}
+                    >
                       {transaction.type}
                     </span>
                   </td>
+
                   <td>{transaction.date}</td>
+
                   <td className="transaction-amount">
                     ₹{transaction.amount.toLocaleString("en-IN")}
                   </td>
+
                   <td>
-                    <span className={`transaction-status ${transaction.status.toLowerCase()}`}>
+                    <span
+                      className={`transaction-status ${transaction.status.toLowerCase()}`}
+                    >
                       {transaction.status}
                     </span>
                   </td>
@@ -319,7 +388,7 @@ function Dashboard() {
         </div>
       </div>
 
-      {/* Bottom Information */}
+      {/* Dashboard Footer */}
       <div className="dashboard-footer">
         <span>© 2026 Tally UI. All rights reserved.</span>
         <span>Accounting Dashboard</span>

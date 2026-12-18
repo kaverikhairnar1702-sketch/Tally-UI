@@ -570,3 +570,129 @@
     background: white;
   }
 }
+
+/* DARK MODE TOGGLE BUTTON */
+
+.dashboard-theme-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid #e2e7ef;
+  border-radius: 8px;
+  background: white;
+  color: #475569;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.dashboard-theme-btn:hover {
+  border-color: #3977e8;
+}
+
+/* DARK MODE THEME */
+
+.tally-dashboard.dark-mode {
+  background: #111827;
+  color: #e5e7eb;
+}
+
+.tally-dashboard.dark-mode .dashboard-stat-card,
+.tally-dashboard.dark-mode .dashboard-panel {
+  background: #1f2937;
+  border-color: #374151;
+  box-shadow: none;
+}
+
+.tally-dashboard.dark-mode .dashboard-heading h1,
+.tally-dashboard.dark-mode .dashboard-stat-card h2,
+.tally-dashboard.dark-mode .panel-heading h3,
+.tally-dashboard.dark-mode .cash-total h2 {
+  color: #f9fafb;
+}
+
+.tally-dashboard.dark-mode .dashboard-heading p,
+.tally-dashboard.dark-mode .panel-heading p,
+.tally-dashboard.dark-mode .stat-title,
+.tally-dashboard.dark-mode .stat-period,
+.tally-dashboard.dark-mode .chart-legend,
+.tally-dashboard.dark-mode .chart-group > span {
+  color: #9ca3af;
+}
+
+.tally-dashboard.dark-mode .dashboard-date-btn,
+.tally-dashboard.dark-mode .dashboard-select,
+.tally-dashboard.dark-mode .dashboard-theme-btn {
+  background: #273449;
+  color: #e5e7eb;
+  border-color: #4b5563;
+}
+
+.tally-dashboard.dark-mode .cash-total {
+  background: #273449;
+}
+
+.tally-dashboard.dark-mode .cash-account {
+  border-color: #374151;
+}
+
+.tally-dashboard.dark-mode .cash-account strong,
+.tally-dashboard.dark-mode .cash-account b {
+  color: #e5e7eb;
+}
+
+.tally-dashboard.dark-mode .cash-account span {
+  color: #9ca3af;
+}
+
+.tally-dashboard.dark-mode .chart-line {
+  border-color: #374151;
+}
+
+.tally-dashboard.dark-mode .chart-row span {
+  color: #9ca3af;
+}
+
+.tally-dashboard.dark-mode .quick-action-btn {
+  background: #273449;
+  color: #e5e7eb;
+  border-color: #374151;
+}
+
+.tally-dashboard.dark-mode .quick-action-btn:hover {
+  background: #334155;
+  border-color: #3977e8;
+}
+
+.tally-dashboard.dark-mode .dashboard-table th {
+  background: #273449;
+  color: #cbd5e1;
+}
+
+.tally-dashboard.dark-mode .dashboard-table td {
+  color: #d1d5db;
+  border-color: #374151;
+}
+
+.tally-dashboard.dark-mode .dashboard-table tbody tr:hover {
+  background: #273449;
+}
+
+.tally-dashboard.dark-mode .transaction-amount {
+  color: #f9fafb !important;
+}
+
+.tally-dashboard.dark-mode .dashboard-footer {
+  color: #9ca3af;
+}
+
+/* PRINT ALWAYS IN LIGHT MODE */
+
+@media print {
+  .tally-dashboard.dark-mode {
+    background: white;
+    color: black;
+  }
+}
+
