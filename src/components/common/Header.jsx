@@ -1,4 +1,4 @@
-
+import { useEffect, useState } from "react";
 import {
   Search,
   Bell,
@@ -6,8 +6,10 @@ import {
   CalendarDays,
   Sun,
   Moon,
+  LogOut,
 } from "lucide-react";
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
+import { getMe, logout } from "../../services/authService";
 import "./Header.css";
 
 const pageNames = {
@@ -25,6 +27,18 @@ const pageNames = {
 function Header({ darkMode, onToggleTheme }) {
   const location = useLocation();
   const pageTitle = pageNames[location.pathname] || "Dashboard";
+
+  const navigate = useNavigate();
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    getMe().then(setUser).catch(() => {});
+  }, []);
+
+  const handleLogout = () => {
+    logout();
+    navigate("/login", { replace: true });
+  };
 
   return (
     <header className="app-header">
@@ -67,10 +81,19 @@ function Header({ darkMode, onToggleTheme }) {
           </div>
 
           <div className="profile-info">
-            <strong>Admin</strong>
-            <span>Administrator</span>
+            <strong>{user ? user.username : "..."}</strong>
+            <span>{user?.role === "admin" ? "Administrator" : "User"}</span>
           </div>
         </div>
+
+        <button
+          className="header-icon-button"
+          onClick={handleLogout}
+          title="Log out"
+          type="button"
+        >
+          <LogOut size={18} />
+        </button>
       </div>
     </header>
   );
